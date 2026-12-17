@@ -34,15 +34,15 @@ jobs:
 
       - name: Run Weather & News Briefing Agent
         env:
-          DEFAULT_LOCATION_NAME: ${{ secrets.DEFAULT_LOCATION_NAME }}
-          DEFAULT_LATITUDE: ${{ secrets.DEFAULT_LATITUDE }}
-          DEFAULT_LONGITUDE: ${{ secrets.DEFAULT_LONGITUDE }}
+          DEFAULT_LOCATION_NAME: ${{ secrets.DEFAULT_LOCATION_NAME || vars.DEFAULT_LOCATION_NAME }}
+          DEFAULT_LATITUDE: ${{ secrets.DEFAULT_LATITUDE || vars.DEFAULT_LATITUDE }}
+          DEFAULT_LONGITUDE: ${{ secrets.DEFAULT_LONGITUDE || vars.DEFAULT_LONGITUDE }}
           INTERNATIONAL_NEWS_API_KEY: ${{ secrets.INTERNATIONAL_NEWS_API_KEY }}
           INDIAN_NEWS_API_KEY: ${{ secrets.INDIAN_NEWS_API_KEY }}
           NEWS_PROVIDER: ${{ vars.NEWS_PROVIDER }}
           INTERNATIONAL_NEWS_PROVIDER: ${{ vars.INTERNATIONAL_NEWS_PROVIDER || 'gnews' }}
           INDIAN_NEWS_PROVIDER: ${{ vars.INDIAN_NEWS_PROVIDER || 'newsdata' }}
-          GMAIL_SENDER_EMAIL: ${{ secrets.GMAIL_SENDER_EMAIL }}
+          GMAIL_SENDER_EMAIL: ${{ secrets.GMAIL_SENDER_EMAIL || vars.GMAIL_SENDER_EMAIL }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-          GMAIL_RECEIVER_EMAILS: ${{ secrets.GMAIL_RECEIVER_EMAILS }}
+          GMAIL_RECEIVER_EMAILS: ${{ secrets.GMAIL_RECEIVER_EMAILS || vars.GMAIL_RECEIVER_EMAILS }}
         run: python weather_agent.py
